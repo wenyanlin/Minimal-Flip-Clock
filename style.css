@@ -1,0 +1,105 @@
+:root {
+  --background-color: #f5f5f5;
+  --card-color: #fff;
+  --text-color: #2b2b2b;
+  --perspective-value: 64rem;
+  --font-family: "Figtree", system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #1a1a1a;
+    --card-color: #2d2d2d;
+    --text-color: #ffffff;
+  }
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-family);
+  font-weight: 800;
+  background-color: var(--background-color);
+}
+.flip-clock {
+  display: flex;
+  position: relative;
+  width: 45vw;
+  height: 45vw;
+  aspect-ratio: 1/1;
+  line-height: 45vw;
+  color: var(--text-color);
+  font-size: 30vw;
+  text-align: center;
+}
+.flip-clock .digital:before,
+.flip-clock .digital:after {
+  content: "" attr(data-number) "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: var(--card-color);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.flip-clock .digital:before {
+  top: 0;
+  bottom: 50%;
+  border-radius: 2rem 2rem 0 0;
+  border-bottom: solid 0.5px var(--background-color);
+}
+.flip-clock .digital:after {
+  top: 50%;
+  bottom: 0;
+  border-radius: 0 0 2rem 2rem;
+  line-height: 0;
+  border-top: solid 0.5px var(--background-color);
+}
+.flip-clock.down .back:before,
+.flip-clock.down .front:after {
+  z-index: 1;
+}
+.flip-clock.down .back:after {
+  z-index: 2;
+  transform-origin: 50% 0;
+  transform: perspective(var(--perspective-value)) rotate(180deg);
+}
+.flip-clock.down .front:before {
+  z-index: 3;
+}
+
+.flip-clock.down.go .front:before,
+.flip-clock.down.go .back:after {
+  will-change: transform;
+}
+
+.flip-clock.down.go .front:before {
+  transform-origin: 50% 100%;
+  animation: frontFlipDown 0.6s ease-in-out both;
+  backface-visibility: hidden;
+}
+.flip-clock.down.go .back:after {
+  animation: backFlipDown 0.6s ease-in-out both;
+  backface-visibility: hidden;
+}
+@keyframes frontFlipDown {
+  0% {
+    transform: perspective(var(--perspective-value)) rotateX(0deg);
+  }
+  100% {
+    transform: perspective(var(--perspective-value)) rotateX(180deg);
+  }
+}
+@keyframes backFlipDown {
+  0% {
+    transform: perspective(var(--perspective-value)) rotateX(180deg);
+  }
+  100% {
+    transform: perspective(var(--perspective-value)) rotateX(0deg);
+  }
+}
+
+.flip-clock:not(.go) .front:before,
+.flip-clock:not(.go) .back:after {
+  will-change: auto;
+}
